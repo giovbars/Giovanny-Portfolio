@@ -1,0 +1,446 @@
+/* ==========================================================
+   Giovanny Barsobia | Portfolio
+   Table of contents
+   1. Tokens & reset
+   2. Top bar & hero
+   3. Section basics
+   4. About & skills
+   5. Capstone band
+   6. Events
+   7. Certificates
+   8. Contact & footer
+   9. Image viewer
+   10. Small screens & accessibility
+   ========================================================== */
+
+
+/* ---------- 1. Tokens & reset ---------- */
+:root {
+  --fog: #edf1f3;        /* light sections */
+  --paper: #ffffff;
+  --ink: #0f1e33;        /* dark sections and text */
+  --ink-soft: #4a5a6e;   /* secondary text on light */
+  --rule: rgba(15, 30, 51, .16);
+  --cobalt: #2342d6;     /* accent and capstone band */
+  --sky: #bfd9f2;        /* accent on dark */
+
+  --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --text: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  color-scheme: light;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--fog);
+  font: 1.0625rem/1.7 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--display);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+p { margin: 0; max-width: 62ch; }
+ul, dl, dd { margin: 0; padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+
+a { color: var(--cobalt); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+
+
+/* ---------- 2. Top bar & hero ---------- */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  color: #fff;
+  background: var(--ink);
+  border-bottom: 1px solid rgba(191, 217, 242, .18);
+}
+
+.top .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  min-height: 64px;
+}
+
+.brand {
+  color: #fff;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+}
+
+.site-nav a {
+  padding: 6px 0;
+  color: rgba(255, 255, 255, .8);
+  font-family: var(--display);
+  font-size: .98rem;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover { color: #fff; }
+
+.site-nav a[aria-current="true"] {
+  color: #fff;
+  font-weight: 700;
+  border-bottom-color: var(--sky);
+}
+
+.top :focus-visible { outline-color: var(--sky); }
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: var(--ink) url("../assets/contours.svg") right bottom / cover no-repeat;
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: minmax(240px, 380px) 1fr;
+  gap: 56px;
+  align-items: end;
+  padding-top: 72px;
+}
+
+.portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+  background: #fff;
+  border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+}
+
+.hero-text { padding-bottom: 72px; }
+
+.hero h1 {
+  font-size: clamp(3.2rem, 8.5vw, 7rem);
+  font-weight: 800;
+  line-height: .92;
+  letter-spacing: -.025em;
+}
+
+.hero .role {
+  margin-top: 20px;
+  color: var(--sky);
+  font-size: 1.1rem;
+}
+
+.hero .intro {
+  margin-top: 16px;
+  color: rgba(255, 255, 255, .88);
+  font-size: 1.15rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--sky);
+  transition: background-color .2s, color .2s;
+}
+
+.btn-solid { color: var(--ink); background: var(--sky); }
+.btn-solid:hover { background: #fff; border-color: #fff; }
+
+.btn-line { color: #fff; background: transparent; }
+.btn-line:hover { color: var(--ink); background: var(--sky); }
+
+.hero :focus-visible { outline-color: #fff; }
+
+
+/* ---------- 3. Section basics ---------- */
+.section { padding: 88px 0; }
+.section.alt { background: var(--paper); }
+
+.section h2 {
+  margin-bottom: 36px;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+
+/* ---------- 4. About & skills ---------- */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 24px 56px;
+  align-items: start;
+}
+
+.about h2 { margin-bottom: 0; }
+
+.lead {
+  font-size: 1.4rem;
+  line-height: 1.55;
+}
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.skill-group {
+  padding: 24px;
+  border: 2px solid var(--ink);
+}
+
+.skill-group h3 {
+  margin-bottom: 14px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.skill-group li {
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+}
+
+
+/* ---------- 5. Capstone band ---------- */
+.capstone {
+  color: #fff;
+  background: var(--cobalt);
+}
+
+.capstone .container {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px 64px;
+  align-items: center;
+}
+
+.capstone h2 {
+  margin-bottom: 20px;
+  font-size: clamp(3.4rem, 9vw, 7rem);
+  line-height: .9;
+}
+
+.capstone p { color: rgba(255, 255, 255, .92); font-size: 1.12rem; }
+
+.results {
+  display: grid;
+  gap: 0;
+  border-top: 2px solid #fff;
+}
+
+.results > div {
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .4);
+}
+
+.results dt {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.results dd {
+  margin-top: 4px;
+  color: rgba(255, 255, 255, .9);
+  font-size: .98rem;
+  line-height: 1.45;
+}
+
+.capstone :focus-visible { outline-color: #fff; }
+
+
+/* ---------- 6. Events ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px 28px;
+}
+
+.shot { margin: 0; }
+
+.zoom {
+  all: unset;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--fog);
+}
+
+.zoom:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+
+.zoom img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s;
+}
+
+.zoom:hover img { transform: scale(1.04); }
+
+.shot figcaption { padding-top: 14px; }
+
+.shot h3 {
+  margin-bottom: 6px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.meta {
+  display: block;
+  color: var(--ink-soft);
+  font-size: .95rem;
+  line-height: 1.5;
+}
+
+
+/* ---------- 7. Certificates ---------- */
+.certs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 32px 28px;
+}
+
+.cert .zoom {
+  aspect-ratio: 10 / 7;
+  background: #fff;
+  border: 1px solid var(--rule);
+}
+
+.cert .zoom img { object-fit: contain; }
+.cert .zoom:hover img { transform: none; }
+.cert .zoom:hover { border-color: var(--cobalt); }
+
+
+/* ---------- 8. Contact & footer ---------- */
+.contact {
+  color: #fff;
+  background: var(--ink);
+}
+
+.contact .container {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px 64px;
+  align-items: start;
+}
+
+.contact h2 { margin-bottom: 16px; }
+.contact p { color: rgba(255, 255, 255, .8); }
+
+.contact-list div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(191, 217, 242, .22);
+}
+
+.contact-list div:first-child { border-top: 1px solid rgba(191, 217, 242, .22); }
+.contact-list dt { color: var(--sky); }
+.contact-list dd { overflow-wrap: anywhere; }
+.contact a { color: #fff; }
+.contact :focus-visible { outline-color: var(--sky); }
+
+.foot {
+  padding: 22px 0;
+  color: rgba(255, 255, 255, .7);
+  font-size: .94rem;
+  background: #0a1626;
+}
+
+
+/* ---------- 9. Image viewer ---------- */
+dialog {
+  max-width: min(94vw, 1000px);
+  padding: 0;
+  border: 0;
+  background: #fff;
+  cursor: zoom-out;
+}
+
+dialog img {
+  width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+dialog::backdrop { background: rgba(15, 30, 51, .92); }
+
+
+/* ---------- 10. Small screens & accessibility ---------- */
+@media (max-width: 860px) {
+  .hero .container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 48px;
+  }
+
+  .portrait { width: min(300px, 80%); margin-inline: auto; }
+  .hero-text { padding-bottom: 56px; }
+
+  .about,
+  .capstone .container,
+  .contact .container { grid-template-columns: 1fr; }
+
+  .about h2 { margin-bottom: 8px; }
+  .section { padding: 64px 0; }
+}
+
+@media (max-width: 560px) {
+  .site-nav { gap: 0 16px; }
+  .site-nav a { font-size: .9rem; }
+  .contact-list div { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .zoom img, .btn { transition: none; }
+  .zoom:hover img { transform: none; }
+}
